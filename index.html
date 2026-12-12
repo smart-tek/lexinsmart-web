@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lexin Smart – Svenskt lexikon i mobilen</title>
+  <meta name="description" content="Snabbt och smidigt svenskt lexikon med stöd för flera språk direkt i mobilen." />
+  <style>
+    :root {
+      --bg-dark: #061830;
+      --bg-mid: #0b2d56;
+      --accent: #0095d9;
+      --yellow: #fecc02;
+      --text-light: #f8fafc;
+      --text-muted: #cbd5e1;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-mid) 100%);
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+    }
+    header {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text-light);
+    }
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      border: 2.5px solid #fff;
+      border-radius: 6px 16px 6px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .logo-badge::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: var(--yellow);
+    }
+    .logo-badge::after {
+      content: "";
+      position: absolute;
+      top: 15px;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--yellow);
+    }
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: #fff; }
+    main {
+      flex: 1;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero {
+      max-width: 660px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(0, 149, 217, 0.2);
+      border: 1px solid rgba(0, 149, 217, 0.45);
+      color: #7dd3fc;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .subtitle-en {
+      font-size: 1rem;
+      color: #94a3b8;
+      margin-bottom: 32px;
+    }
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-google {
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .btn-google:hover {
+      transform: translateY(-2px);
+      border-color: #fff;
+    }
+    .btn-apple {
+      background: rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: default;
+      position: relative;
+    }
+    .btn-text small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .btn-text strong {
+      font-size: 1.05rem;
+    }
+    .soon-tag {
+      background: var(--yellow);
+      color: #0f172a;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-left: 6px;
+      text-transform: uppercase;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+    .card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: #94a3b8;
+    }
+    footer a {
+      color: #cbd5e1;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="brand">
+      <span class="logo-badge" aria-hidden="true"></span>
+      <span>Lexin Smart</span>
+    </a>
+    <nav>
+      <a href="/privacy.html">Integritetspolicy</a>
+      <a href="mailto:info@lexinsmart.se">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">Svenskt lexikon &amp; språkstöd</span>
+      <h1>Förstå svenska ord – snabbt och enkelt i mobilen.</h1>
+      <p class="subtitle">
+        Lexin Smart hjälper dig att slå upp ord, förstå betydelser och bygga ditt svenska ordförråd med stöd för flera språk.
+      </p>
+      <p class="subtitle-en">
+        Fast and convenient Swedish dictionary for learners – look up words, meanings, and translations right on your phone.
+      </p>
+
+      <div class="buttons">
+        <a class="btn btn-google" href="https://play.google.com/store/apps/details?id=com.mba77a.LexinSmart" target="_blank" rel="noopener noreferrer">
+          <div class="btn-text">
+            <small>Ladda ner på</small>
+            <strong>Google Play</strong>
+          </div>
+        </a>
+
+        <div class="btn btn-apple" aria-disabled="true">
+          <div class="btn-text">
+            <small>Snart tillgänglig på</small>
+            <strong>App Store <span class="soon-tag">Coming Soon</span></strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="card">
+        <h3>Snabb ordsökning</h3>
+        <p>Hitta rätt betydelse, ordklass och böjningar direkt när du behöver dem i vardagen eller studierna.</p>
+      </div>
+      <div class="card">
+        <h3>Flerspråkigt stöd</h3>
+        <p>Översättningar och förklaringar anpassade för dig som lär dig svenska från ett annat modersmål.</p>
+      </div>
+      <div class="card">
+        <h3>Smidigt i mobilen</h3>
+        <p>Byggd för att fungera snabbt och enkelt var du än befinner dig, även när uppkopplingen är begränsad.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      &copy; 2026 Lexin Smart &middot;
+      <a href="/privacy.html">Integritetspolicy / Privacy Policy</a> &middot;
+      <a href="mailto:info@lexinsmart.se">info@lexinsmart.se</a> &middot;
+      <a href="https://www.facebook.com/lexinsmart" target="_blank" rel="noopener noreferrer">Facebook</a>
+    </p>
+  </footer>
+</body>
+</html>
