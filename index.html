@@ -1,274 +1,530 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="sv" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lexin Smart – Svenskt lexikon i mobilen</title>
-  <meta name="description" content="Snabbt och smidigt svenskt lexikon med stöd för flera språk direkt i mobilen." />
+  <title>Lexin Smart – Svenskt lexikon &amp; språkstöd</title>
+  <link rel="icon" type="image/png" href="logo.png" />
   <style>
     :root {
-      --bg-dark: #061830;
-      --bg-mid: #0b2d56;
-      --accent: #0095d9;
-      --yellow: #fecc02;
-      --text-light: #f8fafc;
+      --bg-top: #07192e;
+      --bg-bottom: #0b223d;
+      --card-bg: rgba(255, 255, 255, 0.045);
+      --card-border: rgba(255, 255, 255, 0.11);
+      --pill-bg: rgba(56, 189, 248, 0.14);
+      --pill-text: #7dd3fc;
+      --text-main: #f8fafc;
       --text-muted: #cbd5e1;
-      --card-bg: rgba(255, 255, 255, 0.06);
-      --border: rgba(255, 255, 255, 0.14);
+      --text-dim: #94a3b8;
+      --gold: #facc15;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-mid) 100%);
-      color: var(--text-light);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       line-height: 1.6;
     }
-    header {
-      max-width: 960px;
+
+    /* Top bar: 3 flags on top-left, nav links on top-right */
+    .top-utility {
       width: 100%;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 24px 20px;
+      padding: 16px 24px 0;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 1.35rem;
-      font-weight: 700;
-      text-decoration: none;
-      color: var(--text-light);
-    }
-    .logo-badge {
-      width: 40px;
-      height: 40px;
-      background: var(--accent);
-      border: 2.5px solid #fff;
-      border-radius: 6px 16px 6px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .logo-badge::before {
-      content: "";
-      position: absolute;
-      left: 11px;
-      top: 0;
-      bottom: 0;
-      width: 6px;
-      background: var(--yellow);
-    }
-    .logo-badge::after {
-      content: "";
-      position: absolute;
-      top: 15px;
-      left: 0;
-      right: 0;
-      height: 6px;
-      background: var(--yellow);
-    }
-    nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      margin-left: 20px;
-      font-size: 0.95rem;
-    }
-    nav a:hover { color: #fff; }
-    main {
-      flex: 1;
-      max-width: 960px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 40px 20px 60px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .hero {
-      max-width: 660px;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(0, 149, 217, 0.2);
-      border: 1px solid rgba(0, 149, 217, 0.45);
-      color: #7dd3fc;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-    h1 {
-      font-size: clamp(2.1rem, 5vw, 3.2rem);
-      line-height: 1.15;
-      margin-bottom: 16px;
-      letter-spacing: -0.02em;
-    }
-    .subtitle {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-    .subtitle-en {
-      font-size: 1rem;
-      color: #94a3b8;
-      margin-bottom: 32px;
-    }
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
       gap: 16px;
-      margin-bottom: 48px;
+      direction: ltr; /* Keeps flags strictly on top-left even in Arabic */
     }
-    .btn {
+
+    .lang-switcher {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      padding: 5px 8px;
+      border-radius: 999px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      font-size: 19px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      transform: scale(1.12);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .lang-btn.active {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    .top-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.95rem;
+    }
+
+    .top-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .top-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Brand Header with exact Facebook logo + larger desktop title */
+    .brand-header {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 26px 24px 10px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      direction: ltr;
+    }
+
+    .logo-frame {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    /* Scales the centered lightbulb icon cleanly inside the frame */
+    .logo-frame img {
+      width: 175%;
+      height: 175%;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 768px) {
+      .logo-frame {
+        width: 76px;
+        height: 76px;
+        border-radius: 20px;
+      }
+      .brand-title {
+        font-size: 2.65rem; /* Much larger, prominent desktop title */
+      }
+    }
+
+    /* Main Hero Section */
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+      flex: 1;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.45rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      max-width: 760px;
+      margin-bottom: 18px;
+      color: #ffffff;
+    }
+
+    .hero-desc {
+      font-size: clamp(1.05rem, 1.8vw, 1.22rem);
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 34px;
+    }
+
+    /* Official-style Store Buttons */
+    .store-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 52px;
+      direction: ltr;
+    }
+
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
       padding: 12px 22px;
       border-radius: 12px;
       text-decoration: none;
-      font-weight: 600;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      min-width: 215px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      text-align: left;
     }
-    .btn-google {
-      background: #0f172a;
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+
+    /* Active Google Play Button */
+    .store-btn.google-play {
+      background: #000000;
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
     }
-    .btn-google:hover {
+
+    .store-btn.google-play:hover {
       transform: translateY(-2px);
-      border-color: #fff;
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
     }
-    .btn-apple {
-      background: rgba(255, 255, 255, 0.08);
-      color: #94a3b8;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      cursor: default;
-      position: relative;
+
+    .gp-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
-    .btn-text small {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 400;
+
+    /* Disabled Apple App Store Button */
+    .store-btn.app-store-disabled {
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(255, 255, 255, 0.45);
+      border-color: rgba(255, 255, 255, 0.1);
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .btn-text-col {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .btn-kicker {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-main {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .coming-soon-tag {
+      background: var(--gold);
+      color: #0f172a;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
       letter-spacing: 0.04em;
     }
-    .btn-text strong {
-      font-size: 1.05rem;
-    }
-    .soon-tag {
-      background: var(--yellow);
-      color: #0f172a;
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      margin-left: 6px;
-      text-transform: uppercase;
-    }
-    .features {
+
+    /* 3 Feature Cards */
+    .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 18px;
     }
+
     .card {
       background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px;
     }
+
     .card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-      color: #fff;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
     }
+
     .card p {
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       color: var(--text-muted);
     }
+
+    /* Footer */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 24px 20px;
+      border-top: 1px solid var(--card-border);
+      padding: 22px 24px;
       text-align: center;
       font-size: 0.88rem;
-      color: #94a3b8;
+      color: var(--text-dim);
     }
+
     footer a {
-      color: #cbd5e1;
+      color: var(--text-muted);
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    footer a:hover {
+      color: #ffffff;
       text-decoration: underline;
+    }
+
+    @media (max-width: 520px) {
+      .store-btn {
+        width: 100%;
+      }
+      .top-links {
+        gap: 14px;
+        font-size: 0.88rem;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <a href="/" class="brand">
-      <span class="logo-badge" aria-hidden="true"></span>
-      <span>Lexin Smart</span>
-    </a>
-    <nav>
-      <a href="/privacy.html">Integritetspolicy</a>
-      <a href="mailto:info@lexinsmart.se">Kontakt</a>
+
+  <!-- Top Utility Bar: 3 Language Flags on Left + Links on Right -->
+  <div class="top-utility">
+    <div class="lang-switcher" role="group" aria-label="Language selector">
+      <button class="lang-btn active" data-lang="sv" title="Svenska" aria-label="Svenska">🇸🇪</button>
+      <button class="lang-btn" data-lang="en" title="English" aria-label="English">🇬🇧</button>
+      <button class="lang-btn" data-lang="ar" title="العربية" aria-label="العربية">🇸🇦</button>
+    </div>
+
+    <nav class="top-links">
+      <a href="privacy.html" id="nav-privacy">Integritetspolicy</a>
+      <a href="mailto:info@lexinsmart.se" id="nav-contact">Kontakt</a>
     </nav>
+  </div>
+
+  <!-- Brand Header: Exact Facebook Logo + Large Desktop Title -->
+  <header class="brand-header">
+    <div class="logo-frame">
+      <img src="logo.png" alt="Lexin Smart Logo" />
+    </div>
+    <span class="brand-title">Lexin Smart</span>
   </header>
 
-  <main>
-    <section class="hero">
-      <span class="badge">Svenskt lexikon &amp; språkstöd</span>
-      <h1>Förstå svenska ord – snabbt och enkelt i mobilen.</h1>
-      <p class="subtitle">
-        Lexin Smart hjälper dig att slå upp ord, förstå betydelser och bygga ditt svenska ordförråd med stöd för flera språk.
-      </p>
-      <p class="subtitle-en">
-        Fast and convenient Swedish dictionary for learners – look up words, meanings, and translations right on your phone.
-      </p>
+  <!-- Main Content -->
+  <main class="container">
+    <div class="pill" id="pill-text">Svenskt lexikon &amp; språkstöd</div>
 
-      <div class="buttons">
-        <a class="btn btn-google" href="https://play.google.com/store/apps/details?id=com.mba77a.LexinSmart" target="_blank" rel="noopener noreferrer">
-          <div class="btn-text">
-            <small>Ladda ner på</small>
-            <strong>Google Play</strong>
-          </div>
-        </a>
+    <h1 id="hero-title">Förstå svenska ord – snabbt och enkelt i mobilen.</h1>
 
-        <div class="btn btn-apple" aria-disabled="true">
-          <div class="btn-text">
-            <small>Snart tillgänglig på</small>
-            <strong>App Store <span class="soon-tag">Coming Soon</span></strong>
-          </div>
+    <p class="hero-desc" id="hero-desc">
+      Lexin Smart hjälper dig att slå upp ord, förstå betydelser och bygga ditt svenska ordförråd med stöd för flera språk.
+    </p>
+
+    <!-- Store Badges -->
+    <div class="store-row">
+      <!-- Official-style Google Play Badge with Play Triangle + Android Logo -->
+      <a
+        href="https://play.google.com/store/search?q=Lexin%20Smart&c=apps"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="store-btn google-play"
+        aria-label="Get it on Google Play"
+      >
+        <div class="gp-icons" aria-hidden="true">
+          <!-- Google Play Colorful Triangle -->
+          <svg width="26" height="26" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.485-1.318V3.132c0-.516.186-.978.485-1.318z"/>
+            <path fill="#34A853" d="M17.207 8.586L13.793 12 3.61 1.814c.426-.474 1.097-.614 1.716-.268l11.881 7.04z"/>
+            <path fill="#FBBC05" d="M20.533 10.556c.96.569.96 2.319 0 2.888l-3.326 1.97L13.793 12l3.414-3.414 3.326 1.97z"/>
+            <path fill="#EA4335" d="M17.207 15.414l-11.881 7.04c-.619.346-1.29.206-1.716-.268L13.793 12l3.414 3.414z"/>
+          </svg>
+        </div>
+        <div class="btn-text-col">
+          <span class="btn-kicker">
+            <span id="gp-kicker">LADDA NED PÅ</span>
+            <!-- Android Robot Icon -->
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true">
+              <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.81 10.81 0 0 0 1 18h22a10.81 10.81 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
+            </svg>
+          </span>
+          <span class="btn-main">Google Play</span>
+        </div>
+      </a>
+
+      <!-- Disabled App Store Badge with Apple Logo -->
+      <div class="store-btn app-store-disabled" aria-disabled="true" title="iOS version coming soon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.86-1.02 2.96 1.08.08 2.17-.53 2.84-1.34"/>
+        </svg>
+        <div class="btn-text-col">
+          <span class="btn-kicker">
+            <span id="ios-kicker">SNART PÅ</span>
+            <span class="coming-soon-tag" id="coming-soon-badge">COMING SOON</span>
+          </span>
+          <span class="btn-main">App Store</span>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="features">
-      <div class="card">
-        <h3>Snabb ordsökning</h3>
-        <p>Hitta rätt betydelse, ordklass och böjningar direkt när du behöver dem i vardagen eller studierna.</p>
-      </div>
-      <div class="card">
-        <h3>Flerspråkigt stöd</h3>
-        <p>Översättningar och förklaringar anpassade för dig som lär dig svenska från ett annat modersmål.</p>
-      </div>
-      <div class="card">
-        <h3>Smidigt i mobilen</h3>
-        <p>Byggd för att fungera snabbt och enkelt var du än befinner dig, även när uppkopplingen är begränsad.</p>
-      </div>
+    <!-- 3 Feature Cards -->
+    <section class="features-grid">
+      <article class="card">
+        <h3 id="c1-title">Snabb ordsökning</h3>
+        <p id="c1-desc">Hitta rätt betydelse, ordklass och böjningar direkt när du behöver dem i vardagen eller studierna.</p>
+      </article>
+      <article class="card">
+        <h3 id="c2-title">Flerspråkigt stöd</h3>
+        <p id="c2-desc">Översättningar och förklaringar anpassade för dig som lär dig svenska från ett annat modersmål.</p>
+      </article>
+      <article class="card">
+        <h3 id="c3-title">Smidigt i mobilen</h3>
+        <p id="c3-desc">Byggd för att fungera snabbt och enkelt var du än befinner dig, även när uppkopplingen är begränsad.</p>
+      </article>
     </section>
   </main>
 
   <footer>
-    <p>
-      &copy; 2026 Lexin Smart &middot;
-      <a href="/privacy.html">Integritetspolicy / Privacy Policy</a> &middot;
-      <a href="mailto:info@lexinsmart.se">info@lexinsmart.se</a> &middot;
-      <a href="https://www.facebook.com/lexinsmart" target="_blank" rel="noopener noreferrer">Facebook</a>
-    </p>
+    <span>&copy; 2026 Lexin Smart</span>
+    <span>&middot;</span>
+    <a href="privacy.html" id="footer-privacy">Integritetspolicy</a>
+    <span>&middot;</span>
+    <a href="mailto:info@lexinsmart.se">info@lexinsmart.se</a>
+    <span>&middot;</span>
+    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
   </footer>
+
+  <script>
+    const i18n = {
+      sv: {
+        dir: "ltr",
+        navPrivacy: "Integritetspolicy",
+        navContact: "Kontakt",
+        pill: "Svenskt lexikon & språkstöd",
+        heroTitle: "Förstå svenska ord – snabbt och enkelt i mobilen.",
+        heroDesc: "Lexin Smart hjälper dig att slå upp ord, förstå betydelser och bygga ditt svenska ordförråd med stöd för flera språk.",
+        gpKicker: "LADDA NED PÅ",
+        iosKicker: "SNART PÅ",
+        comingSoon: "COMING SOON",
+        c1Title: "Snabb ordsökning",
+        c1Desc: "Hitta rätt betydelse, ordklass och böjningar direkt när du behöver dem i vardagen eller studierna.",
+        c2Title: "Flerspråkigt stöd",
+        c2Desc: "Översättningar och förklaringar anpassade för dig som lär dig svenska från ett annat modersmål.",
+        c3Title: "Smidigt i mobilen",
+        c3Desc: "Byggd för att fungera snabbt och enkelt var du än befinner dig, även när uppkopplingen är begränsad.",
+        footerPrivacy: "Integritetspolicy"
+      },
+      en: {
+        dir: "ltr",
+        navPrivacy: "Privacy Policy",
+        navContact: "Contact",
+        pill: "Swedish Dictionary & Language Support",
+        heroTitle: "Understand Swedish words – fast and easy on your phone.",
+        heroDesc: "Lexin Smart helps you look up words, understand meanings, and build your Swedish vocabulary with multi-language support.",
+        gpKicker: "GET IT ON",
+        iosKicker: "COMING TO",
+        comingSoon: "COMING SOON",
+        c1Title: "Fast Word Search",
+        c1Desc: "Find the right meaning, part of speech, and word inflections right when you need them for daily life or studies.",
+        c2Title: "Multilingual Support",
+        c2Desc: "Translations and explanations tailored for learners studying Swedish from another native language.",
+        c3Title: "Smooth on Mobile",
+        c3Desc: "Built to work quickly and effortlessly wherever you are, even when your internet connection is limited.",
+        footerPrivacy: "Privacy Policy"
+      },
+      ar: {
+        dir: "rtl",
+        navPrivacy: "سياسة الخصوصية",
+        navContact: "اتصل بنا",
+        pill: "قاموس سويدي ودعم لغوي ذكي",
+        heroTitle: "افهم الكلمات السويدية – بسرعة وسهولة على هاتفك.",
+        heroDesc: "يساعدك تطبيق Lexin Smart على البحث عن الكلمات وفهم معانيها وبناء مفرداتك السويدية مع دعم لعدة لغات.",
+        gpKicker: "احصل عليه من",
+        iosKicker: "قريباً على",
+        comingSoon: "قريباً",
+        c1Title: "بحث سريع عن الكلمات",
+        c1Desc: "اعثر على المعنى الصحيح ونوع الكلمة وتصريفاتها مباشرة عندما تحتاج إليها في حياتك اليومية أو دراستك.",
+        c2Title: "دعم متعدد اللغات",
+        c2Desc: "ترجمات وشروحات مصممة خصيصاً لمن يتعلم اللغة السويدية كلغة ثانية.",
+        c3Title: "سلس وسريع على الهاتف",
+        c3Desc: "مصمم ليعمل بسرعة وسهولة أينما كنت، حتى عندما يكون الاتصال بالإنترنت محدوداً.",
+        footerPrivacy: "سياسة الخصوصية"
+      }
+    };
+
+    const langButtons = document.querySelectorAll(".lang-btn");
+
+    function applyLanguage(lang) {
+      const t = i18n[lang] || i18n.sv;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+
+      document.getElementById("nav-privacy").textContent = t.navPrivacy;
+      document.getElementById("nav-contact").textContent = t.navContact;
+      document.getElementById("pill-text").textContent = t.pill;
+      document.getElementById("hero-title").textContent = t.heroTitle;
+      document.getElementById("hero-desc").textContent = t.heroDesc;
+      document.getElementById("gp-kicker").textContent = t.gpKicker;
+      document.getElementById("ios-kicker").textContent = t.iosKicker;
+      document.getElementById("coming-soon-badge").textContent = t.comingSoon;
+      document.getElementById("c1-title").textContent = t.c1Title;
+      document.getElementById("c1-desc").textContent = t.c1Desc;
+      document.getElementById("c2-title").textContent = t.c2Title;
+      document.getElementById("c2-desc").textContent = t.c2Desc;
+      document.getElementById("c3-title").textContent = t.c3Title;
+      document.getElementById("c3-desc").textContent = t.c3Desc;
+      document.getElementById("footer-privacy").textContent = t.footerPrivacy;
+
+      langButtons.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+    }
+
+    langButtons.forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+  </script>
 </body>
 </html>
