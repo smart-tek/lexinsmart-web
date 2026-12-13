@@ -1,1 +1,1 @@
-# lexinsmart-web
+# Lexin Smart
