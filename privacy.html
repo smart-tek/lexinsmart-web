@@ -1,89 +1,409 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="sv" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Integritetspolicy – Lexin Smart</title>
+  <link rel="icon" type="image/png" href="logo.png" />
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
-      line-height: 1.7;
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --border: #e2e8f0;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-    .container {
-      max-width: 760px;
-      margin: 40px auto;
-      background: #fff;
-      padding: 36px 28px;
-      border-radius: 12px;
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
-    h1 { margin-top: 0; color: #061830; }
-    h2 { margin-top: 28px; color: #0b2d56; font-size: 1.2rem; }
-    a { color: #0077b6; }
-    .back { display: inline-block; margin-bottom: 20px; text-decoration: none; font-weight: 600; }
-    hr { border: 0; border-top: 1px solid #e2e8f0; margin: 36px 0; }
+
+    .top-utility {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      direction: ltr;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      font-size: 19px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      transform: scale(1.1);
+      background: var(--surface-subtle);
+    }
+
+    .lang-btn.active {
+      border-color: var(--primary);
+      background: #e0f2fe;
+    }
+
+    .back-link {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .brand-header {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 24px 8px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      direction: ltr;
+    }
+
+    .logo-frame {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+    }
+
+    .logo-frame img {
+      width: 175%;
+      height: 175%;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 24px 56px;
+      flex: 1;
+    }
+
+    .policy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .policy-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .updated-date {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 28px;
+      display: block;
+    }
+
+    section {
+      margin-bottom: 24px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    ul {
+      padding-inline-start: 22px;
+      margin-top: 6px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    a {
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 20px 24px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      margin: 0 8px;
+    }
+
+    @media (max-width: 600px) {
+      .policy-card {
+        padding: 22px 18px;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <a href="/" class="back">&larr; Tillbaka till Lexin Smart</a>
+  <div class="top-utility">
+    <div class="lang-switcher" role="group" aria-label="Language selector">
+      <button class="lang-btn active" data-lang="sv" title="Svenska" aria-label="Svenska">🇸🇪</button>
+      <button class="lang-btn" data-lang="en" title="English" aria-label="English">🇬🇧</button>
+      <button class="lang-btn" data-lang="ar" title="العربية" aria-label="العربية">🇸🇦</button>
+    </div>
 
-    <h1>Integritetspolicy (Privacy Policy)</h1>
-    <p><strong>Senast uppdaterad:</strong> December 2026</p>
-
-    <h2>1. Allmänt</h2>
-    <p>
-      Denna integritetspolicy beskriver hur mobilapplikationen <strong>Lexin Smart</strong> och webbplatsen
-      <strong>lexinsmart.se</strong> hanterar information. Din integritet är viktig för oss.
-    </p>
-
-    <h2>2. Vilken information samlas in?</h2>
-    <p>
-      Lexin Smart kräver inget användarkonto och samlar inte in personligt identifierbara uppgifter (såsom namn, personnummer eller adress) när du använder ordboken. Sökningar och bokmärken lagras lokalt på din enhet.
-    </p>
-    <p>
-      För att kunna tillhandahålla appen kostnadsfritt kan tredjepartstjänster (såsom Google Play Services och eventuella annons- eller analysverktyg från Google AdMob/Firebase) samla in anonymiserad teknisk enhetsinformation, kraschrapporter och annons-ID i enlighet med Googles integritetspolicy.
-    </p>
-
-    <h2>3. Hur används informationen?</h2>
-    <p>
-      Teknisk diagnostik används enbart för att förbättra appens stabilitet, åtgärda buggar och säkerställa att tjänsten fungerar på olika mobilenheter.
-    </p>
-
-    <h2>4. Kontakt</h2>
-    <p>
-      Om du har frågor kring denna integritetspolicy eller hur appen fungerar är du välkommen att kontakta oss via e-post på
-      <a href="mailto:info@lexinsmart.se">info@lexinsmart.se</a>.
-    </p>
-
-    <hr />
-
-    <h1>Privacy Policy (English)</h1>
-    <p><strong>Last updated:</strong> December 2026</p>
-
-    <h2>1. Overview</h2>
-    <p>
-      This Privacy Policy explains how the <strong>Lexin Smart</strong> mobile application and the website
-      <strong>lexinsmart.se</strong> handle user information.
-    </p>
-
-    <h2>2. Information Collection and Use</h2>
-    <p>
-      Lexin Smart does not require user registration and does not directly collect personally identifiable information such as your name or address. Search history and favorites are stored locally on your device.
-    </p>
-    <p>
-      The app may use third-party services (such as Google Play Services, Firebase Crashlytics, or Google AdMob) that may collect anonymous device identifiers, crash logs, and diagnostic data to maintain app stability and deliver services.
-    </p>
-
-    <h2>3. Contact Us</h2>
-    <p>
-      If you have any questions about this Privacy Policy, please contact us at
-      <a href="mailto:info@lexinsmart.se">info@lexinsmart.se</a>.
-    </p>
+    <a href="index.html" class="back-link" id="back-link">&larr; Tillbaka till startsidan</a>
   </div>
+
+  <header class="brand-header">
+    <div class="logo-frame">
+      <img src="logo.png" alt="Lexin Smart Logo" />
+    </div>
+    <span class="brand-name">Lexin Smart</span>
+  </header>
+
+  <main class="container">
+    <article class="policy-card">
+      <h1 class="policy-title" id="page-title">Integritetspolicy</h1>
+      <span class="updated-date" id="updated-date">Senast uppdaterad: December 2026</span>
+
+      <section>
+        <h2 id="s1-title">1. Allmänt</h2>
+        <p id="s1-p1">
+          Denna integritetspolicy beskriver hur mobilapplikationen <strong>Lexin Smart</strong> (tillhandahållen av Muhannad Abdulhafiz) och webbplatsen <strong>lexinsmart.se</strong> hanterar information. Din integritet är viktig för oss.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="s2-title">2. Vilken information samlas in?</h2>
+        <p id="s2-p1">
+          Lexin Smart kräver inget användarkonto och samlar inte direkt in personligt identifierbara uppgifter (såsom namn, personnummer eller adress) när du använder ordboken. Sökningar och bokmärken lagras lokalt på din enhet.
+        </p>
+        <p id="s2-p2">
+          För att kunna tillhandahålla appen kostnadsfritt och förbättra dess stabilitet använder appen tredjepartstjänster som kan samla in teknisk enhetsinformation, IP-adress (för nätverks- och annonsleverans), kraschrapporter samt enhetens annons-ID (Advertising ID):
+        </p>
+        <ul>
+          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Play Services</a></li>
+          <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">Google AdMob</a></li>
+          <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Crashlytics &amp; Analytics</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 id="s3-title">3. Hur används informationen och hur länge sparas den?</h2>
+        <p id="s3-p1">
+          Teknisk diagnostik används enbart för att åtgärda buggar, förbättra appens stabilitet och visa annonser. Lokalt sparade sökningar och bokmärken finns kvar på din enhet tills du själv raderar appdata eller avinstallerar appen.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="s4-title">4. Barns integritet</h2>
+        <p id="s4-p1">
+          Lexin Smart riktar sig inte specifikt till barn under 13 år och vi samlar inte medvetet in personuppgifter från barn under 13 år. Om du är vårdnadshavare och upptäcker att ditt barn har lämnat personuppgifter till oss, vänligen kontakta oss så vidtar vi omedelbart åtgärder.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="s5-title">5. Ändringar i integritetspolicyn</h2>
+        <p id="s5-p1">
+          Vi kan uppdatera denna integritetspolicy vid behov. Eventuella ändringar publiceras på denna sida med uppdaterat datum.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="s6-title">6. Kontakt</h2>
+        <p id="s6-p1">
+          Om du har frågor kring denna integritetspolicy är du välkommen att kontakta oss via e-post på <a href="mailto:info@lexinsmart.se">info@lexinsmart.se</a>.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Lexin Smart</span>
+    <span>&middot;</span>
+    <a href="index.html" id="footer-home">Startsida</a>
+    <span>&middot;</span>
+    <a href="mailto:info@lexinsmart.se">info@lexinsmart.se</a>
+  </footer>
+
+  <script>
+    const policyText = {
+      sv: {
+        dir: "ltr",
+        docTitle: "Integritetspolicy – Lexin Smart",
+        backLink: "← Tillbaka till startsidan",
+        pageTitle: "Integritetspolicy",
+        updatedDate: "Senast uppdaterad: December 2026",
+        s1Title: "1. Allmänt",
+        s1P1: "Denna integritetspolicy beskriver hur mobilapplikationen <strong>Lexin Smart</strong> (tillhandahållen av Muhannad Abdulhafiz) och webbplatsen <strong>lexinsmart.se</strong> hanterar information. Din integritet är viktig för oss.",
+        s2Title: "2. Vilken information samlas in?",
+        s2P1: "Lexin Smart kräver inget användarkonto och samlar inte direkt in personligt identifierbara uppgifter (såsom namn, personnummer eller adress) när du använder ordboken. Sökningar och bokmärken lagras lokalt på din enhet.",
+        s2P2: "För att kunna tillhandahålla appen kostnadsfritt och förbättra dess stabilitet använder appen tredjepartstjänster som kan samla in teknisk enhetsinformation, IP-adress (för nätverks- och annonsleverans), kraschrapporter samt enhetens annons-ID (Advertising ID):",
+        s3Title: "3. Hur används informationen och hur länge sparas den?",
+        s3P1: "Teknisk diagnostik används enbart för att åtgärda buggar, förbättra appens stabilitet och visa annonser. Lokalt sparade sökningar och bokmärken finns kvar på din enhet tills du själv raderar appdata eller avinstallerar appen.",
+        s4Title: "4. Barns integritet",
+        s4P1: "Lexin Smart riktar sig inte specifikt till barn under 13 år och vi samlar inte medvetet in personuppgifter från barn under 13 år. Om du är vårdnadshavare och upptäcker att ditt barn har lämnat personuppgifter till oss, vänligen kontakta oss så vidtar vi omedelbart åtgärder.",
+        s5Title: "5. Ändringar i integritetspolicyn",
+        s5P1: "Vi kan uppdatera denna integritetspolicy vid behov. Eventuella ändringar publiceras på denna sida med uppdaterat datum.",
+        s6Title: "6. Kontakt",
+        s6P1: "Om du har frågor kring denna integritetspolicy är du välkommen att kontakta oss via e-post på <a href=\"mailto:info@lexinsmart.se\">info@lexinsmart.se</a>.",
+        footerHome: "Startsida"
+      },
+      en: {
+        dir: "ltr",
+        docTitle: "Privacy Policy – Lexin Smart",
+        backLink: "← Back to home",
+        pageTitle: "Privacy Policy",
+        updatedDate: "Last updated: December 2026",
+        s1Title: "1. Overview",
+        s1P1: "This Privacy Policy explains how the <strong>Lexin Smart</strong> mobile application (developed by Muhannad Abdulhafiz) and the website <strong>lexinsmart.se</strong> handle user information. Your privacy is important to us.",
+        s2Title: "2. Information Collection and Use",
+        s2P1: "Lexin Smart does not require user registration and does not directly collect personally identifiable information such as your name or address when using the dictionary. Search history and bookmarks are stored locally on your device.",
+        s2P2: "To provide the app free of charge and maintain stability, the app uses third-party services that may collect anonymous device identifiers, Advertising ID, IP address, crash logs, and diagnostic data in accordance with their own privacy policies:",
+        s3Title: "3. Data Use and Retention",
+        s3P1: "Diagnostic data is used solely to fix bugs, improve app performance, and deliver ads. Locally stored search history and bookmarks remain on your device until you clear app data or uninstall the application.",
+        s4Title: "4. Children's Privacy",
+        s4P1: "Lexin Smart does not knowingly collect personally identifiable information from children under the age of 13. If you are a parent or guardian and believe your child has provided personal information, please contact us so we can take appropriate action.",
+        s5Title: "5. Changes to This Privacy Policy",
+        s5P1: "We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date.",
+        s6Title: "6. Contact Us",
+        s6P1: "If you have any questions about this Privacy Policy, please contact us by email at <a href=\"mailto:info@lexinsmart.se\">info@lexinsmart.se</a>.",
+        footerHome: "Home"
+      },
+      ar: {
+        dir: "rtl",
+        docTitle: "سياسة الخصوصية – Lexin Smart",
+        backLink: "→ العودة إلى الصفحة الرئيسية",
+        pageTitle: "سياسة الخصوصية",
+        updatedDate: "آخر تحديث: ديسمبر 2026",
+        s1Title: "1. نظرة عامة",
+        s1P1: "توضح سياسة الخصوصية هذه كيفية تعامل تطبيق <strong>Lexin Smart</strong> (من تطوير مهند عبدالحفيظ) وموقع <strong>lexinsmart.se</strong> مع المعلومات. خصوصيتك تهمنا.",
+        s2Title: "2. المعلومات التي يتم جمعها وكيفية استخدامها",
+        s2P1: "لا يتطلب تطبيق Lexin Smart إنشاء حساب مستخدم ولا يجمع مباشرةً بيانات شخصية تعريفية مثل الاسم أو العنوان أثناء استخدام القاموس. يتم حفظ سجل البحث والمفضلة محلياً على جهازك.",
+        s2P2: "لتقديم التطبيق مجاناً والحفاظ على استقراره، يعتمد التطبيق على خدمات طرف ثالث قد تجمع معرفات جهاز مجهولة الهوية ومعرّف الإعلانات (Advertising ID) وعنوان IP وتقارير الأعطال وبيانات التشخيص وفق سياسات الخصوصية الخاصة بها:",
+        s3Title: "3. استخدام البيانات ومدة الاحتفاظ بها",
+        s3P1: "تُستخدم بيانات التشخيص والأعطال فقط لإصلاح المشكلات وتحسين أداء التطبيق وعرض الإعلانات. تبقى عمليات البحث والمفضلة المحفوظة محلياً على جهازك حتى تقوم بمسح بيانات التطبيق أو إزالة تثبيته.",
+        s4Title: "4. خصوصية الأطفال",
+        s4P1: "لا يجمع تطبيق Lexin Smart عن علم أي معلومات تعريف شخصية من الأطفال دون سن 13 عاماً. إذا كنت ولي أمر وتعتقد أن طفلك قد زودنا بمعلومات شخصية، يُرجى التواصل معنا لاتخاذ الإجراء المناسب فوراً.",
+        s5Title: "5. التعديلات على سياسة الخصوصية",
+        s5P1: "قد نقوم بتحديث سياسة الخصوصية هذه من وقت لآخر، وسيتم نشر أي تغييرات على هذه الصفحة مع تحديث تاريخ المراجعة.",
+        s6Title: "6. تواصل معنا",
+        s6P1: "إذا كان لديك أي أسئلة حول سياسة الخصوصية هذه، يمكنك التواصل معنا عبر البريد الإلكتروني على <a href=\"mailto:info@lexinsmart.se\">info@lexinsmart.se</a>.",
+        footerHome: "الرئيسية"
+      }
+    };
+
+    const buttons = document.querySelectorAll(".lang-btn");
+
+    function setPolicyLanguage(lang) {
+      const t = policyText[lang] || policyText.sv;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      document.title = t.docTitle;
+
+      document.getElementById("back-link").textContent = t.backLink;
+      document.getElementById("page-title").textContent = t.pageTitle;
+      document.getElementById("updated-date").textContent = t.updatedDate;
+      document.getElementById("s1-title").textContent = t.s1Title;
+      document.getElementById("s1-p1").innerHTML = t.s1P1;
+      document.getElementById("s2-title").textContent = t.s2Title;
+      document.getElementById("s2-p1").textContent = t.s2P1;
+      document.getElementById("s2-p2").textContent = t.s2P2;
+      document.getElementById("s3-title").textContent = t.s3Title;
+      document.getElementById("s3-p1").textContent = t.s3P1;
+      document.getElementById("s4-title").textContent = t.s4Title;
+      document.getElementById("s4-p1").textContent = t.s4P1;
+      document.getElementById("s5-title").textContent = t.s5Title;
+      document.getElementById("s5-p1").textContent = t.s5P1;
+      document.getElementById("s6-title").textContent = t.s6Title;
+      document.getElementById("s6-p1").innerHTML = t.s6P1;
+      document.getElementById("footer-home").textContent = t.footerHome;
+
+      buttons.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => setPolicyLanguage(btn.dataset.lang));
+    });
+  </script>
 </body>
 </html>
